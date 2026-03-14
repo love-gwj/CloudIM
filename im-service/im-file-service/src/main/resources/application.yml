@@ -1,0 +1,25 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: im-file-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos:8848
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+dubbo:
+  registry:
+    address: nacos://nacos:8848
+
+# MinIO配置
+minio:
+  endpoint: http://minio:9000
+  accessKey: minioadmin
+  secretKey: minioadmin
+  bucketName: im-files

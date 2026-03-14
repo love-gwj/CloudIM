@@ -1,0 +1,27 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: im-group-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos:8848
+        namespace: im-cloud
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://mysql:3306/im_group?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root123
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+dubbo:
+  registry:
+    address: nacos://nacos:8848
+  protocol:
+    name: dubbo
+    port: 20884

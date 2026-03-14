@@ -1,0 +1,46 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: im-message-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos:8848
+        namespace: im-cloud
+      config:
+        server-addr: nacos:8848
+        namespace: im-cloud
+        file-extension: yml
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://mysql:3306/im_message_0?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root123
+  rocketmq:
+    name-server: rocketmq:9876
+    producer:
+      group: IM_PRODUCER_GROUP
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+dubbo:
+  registry:
+    address: nacos://nacos:8848
+  protocol:
+    name: dubbo
+    port: 20882
+
+sentinel:
+  transport:
+    dashboard: sentinel:8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'

@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: im-user-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER:localhost:8848}
+        namespace: ${NACOS_NAMESPACE:im-cloud}
+      config:
+        server-addr: ${NACOS_SERVER:localhost:8848}
+        namespace: ${NACOS_NAMESPACE:im-cloud}
+        file-extension: yml
+        refresh-enabled: true
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+---
+
+spring:
+  profiles: dev
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+
+---
+
+spring:
+  profiles: test
+  cloud:
+    nacos:
+      discovery:
+        server-addr: test-nacos:8848
+
+---
+
+spring:
+  profiles: prod
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos:8848

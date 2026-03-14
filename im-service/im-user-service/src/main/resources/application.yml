@@ -1,0 +1,47 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: im-user-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos:8848
+        namespace: im-cloud
+      config:
+        server-addr: nacos:8848
+        namespace: im-cloud
+        file-extension: yml
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://mysql:3306/im_user_0?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root123
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: im-cloud-secret-key-must-be-at-least-256-bits-long-for-hs256
+  expiration: 86400
+
+dubbo:
+  registry:
+    address: nacos://nacos:8848
+  protocol:
+    name: dubbo
+    port: 20881
+
+sentinel:
+  transport:
+    dashboard: sentinel:8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'

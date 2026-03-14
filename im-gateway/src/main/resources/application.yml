@@ -1,0 +1,66 @@
+server:
+  port: 8880
+
+spring:
+  application:
+    name: im-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos:8848
+        namespace: im-cloud
+      config:
+        server-addr: nacos:8848
+        namespace: im-cloud
+        file-extension: yml
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: im-user-service
+          uri: lb://im-user-service
+          predicates:
+            - Path=/api/v1/user/**
+          filters:
+            - StripPrefix=1
+        - id: im-message-service
+          uri: lb://im-message-service
+          predicates:
+            - Path=/api/v1/message/**
+          filters:
+            - StripPrefix=1
+        - id: im-friend-service
+          uri: lb://im-friend-service
+          predicates:
+            - Path=/api/v1/friend/**
+          filters:
+            - StripPrefix=1
+        - id: im-group-service
+          uri: lb://im-group-service
+          predicates:
+            - Path=/api/v1/group/**
+          filters:
+            - StripPrefix=1
+        - id: im-file-service
+          uri: lb://im-file-service
+          predicates:
+            - Path=/api/v1/file/**
+          filters:
+            - StripPrefix=1
+
+jwt:
+  secret: im-cloud-secret-key-must-be-at-least-256-bits-long-for-hs256
+  expiration: 86400
+
+sentinel:
+  transport:
+    dashboard: sentinel:8080
+  eager: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
