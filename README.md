@@ -1,4 +1,4 @@
-# ThunderIM 分布式即时通讯系统
+# CloudIM 分布式即时通讯系统
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-17%2B-brightgreen" alt="Java">
@@ -9,7 +9,7 @@
 
 ## 项目简介
 
-ThunderIM 是一个企业级分布式即时通讯系统，采用微服务架构设计，支持海量用户同时在线，提供单聊、群聊、消息存储、文件传输等核心功能。
+CloudIM 是一个企业级分布式即时通讯系统，采用微服务架构设计，支持海量用户同时在线，提供单聊、群聊、消息存储、文件传输等核心功能。
 
 ## 技术架构
 
@@ -128,10 +128,6 @@ setInterval(() => {
 }, 30000);
 ```
 
-## 系统截图
-
-(待补充)
-
 ## 贡献指南
 
 欢迎提交 Pull Request，请确保:
@@ -143,8 +139,3 @@ setInterval(() => {
 ## 许可证
 
 MIT License - see [LICENSE](LICENSE) for details.
-
-## 联系方式
-
-- Email: support@thunder-im.com
-- Blog: https://thunder-im.com
